@@ -1,0 +1,232 @@
+{% extends "core/base.html" %}
+
+{% block title %}Configuración — Equinox{% endblock %}
+{% block nav_configuracion %}active{% endblock %}
+{% block header_title %}Configuración{% endblock %}
+
+{% block header_back %}
+<a href="{% url 'home' %}" class="header-nav-btn" title="Inicio">
+    <svg class="icon-line" width="14" height="14" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/><path d="M9 12h10"/></svg>
+</a>
+{% endblock %}
+
+{% block page_css %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'core/css/pages/configuracion.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page-pad" style="animation:fadeUp .4s var(--ease) both">
+
+    <div style="margin-bottom:28px">
+        <h1 class="page-title">Configuración</h1>
+        <p class="page-sub">Personaliza tu experiencia en Equinox</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start">
+
+        <!-- Settings nav -->
+        <div class="card" style="padding:12px">
+            <nav class="settings-nav">
+                <button class="settings-nav-item active" data-section="cuenta">
+                    <svg class="icon-line" width="16" height="16" viewBox="0 0 24 24"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 21c0-3.2 3.6-5 8-5s8 1.8 8 5"/></svg>
+                    Cuenta
+                </button>
+                <button class="settings-nav-item" data-section="apariencia">
+                    <svg class="icon-line" width="16" height="16" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1"/><path d="M17 13a2 2 0 1 1 0 4h-1.2a1.8 1.8 0 0 1 0-3.6H17a2 2 0 0 0 0-4Z"/><path d="M7.5 10.5h.01"/><path d="M8.5 7.5h.01"/><path d="M11.5 6.5h.01"/></svg>
+                    Apariencia
+                </button>
+                <button class="settings-nav-item" data-section="reproduccion">
+                    <svg class="icon-line" width="16" height="16" viewBox="0 0 24 24"><path d="M9 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M12 15V6l8-2v9"/><path d="M20 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>
+                    Reproducción
+                </button>
+                <button class="settings-nav-item" data-section="privacidad">
+                    <svg class="icon-line" width="16" height="16" viewBox="0 0 24 24"><path d="m12 3 8 4v5c0 5-3.4 8.8-8 10-4.6-1.2-8-5-8-10V7l8-4Z"/><path d="M12 3v19"/></svg>
+                    Privacidad
+                </button>
+                <button class="settings-nav-item" data-section="notificaciones">
+                    <svg class="icon-line" width="16" height="16" viewBox="0 0 24 24"><path d="M15 17H5l2-2v-4a5 5 0 1 1 10 0v4l2 2h-4"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+                    Notificaciones
+                </button>
+                <div style="height:1px;background:var(--border);margin:8px 0"></div>
+                <button class="settings-nav-item" style="color:var(--danger)" data-section="peligro">
+                    <svg class="icon-line" width="16" height="16" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                    Zona de Peligro
+                </button>
+            </nav>
+        </div>
+
+        <!-- Settings panels -->
+        <div>
+
+            <!-- Cuenta -->
+            <div class="settings-section" id="section-cuenta">
+                <div class="settings-section-header">
+                    <span class="settings-section-icon"><svg class="icon-line" width="18" height="18" viewBox="0 0 24 24"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 21c0-3.2 3.6-5 8-5s8 1.8 8 5"/></svg></span>
+                    <span class="settings-section-title">Información de Cuenta</span>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Nombre de Usuario</div><div class="settings-row-desc">Tu nombre visible en la plataforma</div></div>
+                    <div style="display:flex;gap:8px;align-items:center">
+                        <span style="font-size:13px;color:var(--text-secondary)">Admin</span>
+                        <button class="btn btn-ghost btn-sm">Cambiar</button>
+                    </div>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Correo Electrónico</div><div class="settings-row-desc">admin@equinox.app</div></div>
+                    <button class="btn btn-ghost btn-sm">Cambiar</button>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Contraseña</div><div class="settings-row-desc">Última actualización: hace 30 días</div></div>
+                    <button class="btn btn-ghost btn-sm">Actualizar</button>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Plan de Suscripción</div><div class="settings-row-desc">Premium — Renueva en Ene 2025</div></div>
+                    <span class="badge badge-premium"><svg class="icon-line" width="12" height="12" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg>Premium</span>
+                </div>
+            </div>
+
+            <!-- Apariencia -->
+            <div class="settings-section" id="section-apariencia" style="display:none">
+                <div class="settings-section-header">
+                    <span class="settings-section-icon"><svg class="icon-line" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1"/><path d="M17 13a2 2 0 1 1 0 4h-1.2a1.8 1.8 0 0 1 0-3.6H17a2 2 0 0 0 0-4Z"/><path d="M7.5 10.5h.01"/><path d="M8.5 7.5h.01"/><path d="M11.5 6.5h.01"/></svg></span>
+                    <span class="settings-section-title">Apariencia</span>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Tema</div><div class="settings-row-desc">Selecciona el esquema de colores</div></div>
+                    <select class="settings-select">
+                        <option>Oscuro (Predeterminado)</option>
+                        <option>Claro</option>
+                        <option>Automático</option>
+                    </select>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Color de Acento</div><div class="settings-row-desc">Color principal de la interfaz</div></div>
+                    <div style="display:flex;gap:8px">
+                        <div style="width:24px;height:24px;border-radius:50%;background:#a855f7;border:2px solid white;cursor:pointer"></div>
+                        <div style="width:24px;height:24px;border-radius:50%;background:#3b82f6;cursor:pointer;border:2px solid transparent"></div>
+                        <div style="width:24px;height:24px;border-radius:50%;background:#1ed760;cursor:pointer;border:2px solid transparent"></div>
+                        <div style="width:24px;height:24px;border-radius:50%;background:#f59e0b;cursor:pointer;border:2px solid transparent"></div>
+                        <div style="width:24px;height:24px;border-radius:50%;background:#ef4444;cursor:pointer;border:2px solid transparent"></div>
+                    </div>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Animaciones</div><div class="settings-row-desc">Transiciones y efectos visuales</div></div>
+                    <label class="toggle"><input type="checkbox" checked><span class="toggle-track"></span></label>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Fondo Animado</div><div class="settings-row-desc">Efectos de gradiente en el fondo</div></div>
+                    <label class="toggle"><input type="checkbox" checked><span class="toggle-track"></span></label>
+                </div>
+            </div>
+
+            <!-- Reproducción -->
+            <div class="settings-section" id="section-reproduccion" style="display:none">
+                <div class="settings-section-header">
+                    <span class="settings-section-icon"><svg class="icon-line" width="18" height="18" viewBox="0 0 24 24"><path d="M9 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M12 15V6l8-2v9"/><path d="M20 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg></span>
+                    <span class="settings-section-title">Reproducción</span>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Calidad de Audio</div><div class="settings-row-desc">Mayor calidad consume más datos</div></div>
+                    <select class="settings-select">
+                        <option>Alta (320 kbps)</option>
+                        <option>Normal (160 kbps)</option>
+                        <option>Baja (96 kbps)</option>
+                        <option>Automática</option>
+                    </select>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Normalizar Volumen</div><div class="settings-row-desc">Iguala el volumen entre canciones</div></div>
+                    <label class="toggle"><input type="checkbox" checked><span class="toggle-track"></span></label>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Reproducción Aleatoria por Defecto</div><div class="settings-row-desc">Activar shuffle al iniciar playlists</div></div>
+                    <label class="toggle"><input type="checkbox"><span class="toggle-track"></span></label>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Crossfade</div><div class="settings-row-desc">Transición suave entre canciones</div></div>
+                    <select class="settings-select">
+                        <option>Desactivado</option>
+                        <option>2 segundos</option>
+                        <option>5 segundos</option>
+                        <option>10 segundos</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Privacidad -->
+            <div class="settings-section" id="section-privacidad" style="display:none">
+                <div class="settings-section-header">
+                    <span class="settings-section-icon"><svg class="icon-line" width="18" height="18" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 1 1 8 0v3"/></svg></span>
+                    <span class="settings-section-title">Privacidad y Datos</span>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Perfil Público</div><div class="settings-row-desc">Otros usuarios pueden ver tu perfil</div></div>
+                    <label class="toggle"><input type="checkbox" checked><span class="toggle-track"></span></label>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Historial de Escucha</div><div class="settings-row-desc">Guardar tu actividad de reproducción</div></div>
+                    <label class="toggle"><input type="checkbox" checked><span class="toggle-track"></span></label>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Datos de Uso</div><div class="settings-row-desc">Compartir estadísticas anónimas para mejorar</div></div>
+                    <label class="toggle"><input type="checkbox"><span class="toggle-track"></span></label>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Exportar mis Datos</div><div class="settings-row-desc">Descarga una copia de tu información</div></div>
+                    <button class="btn btn-ghost btn-sm">Solicitar</button>
+                </div>
+            </div>
+
+            <!-- Notificaciones -->
+            <div class="settings-section" id="section-notificaciones" style="display:none">
+                <div class="settings-section-header">
+                    <span class="settings-section-icon"><svg class="icon-line" width="18" height="18" viewBox="0 0 24 24"><path d="M15 17H5l2-2v-4a5 5 0 1 1 10 0v4l2 2h-4"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></span>
+                    <span class="settings-section-title">Notificaciones</span>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Notificaciones Push</div><div class="settings-row-desc">Recibe alertas en el navegador</div></div>
+                    <label class="toggle"><input type="checkbox" checked><span class="toggle-track"></span></label>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Correo Electrónico</div><div class="settings-row-desc">Novedades y actualizaciones por email</div></div>
+                    <label class="toggle"><input type="checkbox"><span class="toggle-track"></span></label>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Nuevas Playlists</div><div class="settings-row-desc">Notificar cuando haya playlists nuevas</div></div>
+                    <label class="toggle"><input type="checkbox" checked><span class="toggle-track"></span></label>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Alertas del Sistema</div><div class="settings-row-desc">Mantenimientos y actualizaciones</div></div>
+                    <label class="toggle"><input type="checkbox" checked><span class="toggle-track"></span></label>
+                </div>
+            </div>
+
+            <!-- Zona de peligro -->
+            <div class="settings-section" id="section-peligro" style="display:none;background:linear-gradient(180deg, rgba(244,67,54,.1), rgba(16,16,24,.96))">
+                <div class="settings-section-header">
+                    <span class="settings-section-icon"><svg class="icon-line" width="18" height="18" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+                    <span class="settings-section-title" style="color:var(--danger)">Zona de Peligro</span>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Cerrar Sesión</div><div class="settings-row-desc">Terminar sesión en este dispositivo</div></div>
+                    <button class="btn btn-ghost btn-sm">Cerrar Sesión</button>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label">Limpiar Caché</div><div class="settings-row-desc">Eliminar datos temporales almacenados</div></div>
+                    <button class="btn btn-ghost btn-sm">Limpiar</button>
+                </div>
+                <div class="settings-row">
+                    <div><div class="settings-row-label" style="color:var(--danger)">Eliminar Cuenta</div><div class="settings-row-desc">Esta acción es permanente e irreversible</div></div>
+                    <button class="btn btn-danger btn-sm">Eliminar Cuenta</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'core/js/pages/configuracion.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,32 @@
+/* Nueva playlist */
+.form-card {
+    background: linear-gradient(180deg, rgba(22,22,31,.96), rgba(16,16,24,.96));
+    border-radius: var(--radius-lg); padding: 36px; max-width: 560px;
+    box-shadow: 0 20px 48px rgba(0,0,0,.28);
+}
+.playlist-preview {
+    width: 100%; aspect-ratio: 1/1; border-radius: var(--radius);
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
+    background-image: linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.42)), url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=900&q=80');
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 20px; position: relative; overflow: hidden; cursor: pointer;
+    transition: all var(--t) var(--ease);
+    padding: 22px;
+}
+.playlist-preview:hover { transform: scale(1.02); box-shadow: 0 16px 48px rgba(168,85,247,.4); }
+.playlist-preview-icon { width: 52px; height: 52px; border-radius: 50%; margin-bottom: 12px; background: rgba(168,85,247,.94); display:flex; align-items:center; justify-content:center; box-shadow: 0 10px 26px rgba(0,0,0,.25); }
+.playlist-preview-text { font-size: 18px; font-weight: 700; color: white; }
+.gradient-picker { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.gp-swatch {
+    width: 32px; height: 32px; border-radius: 6px; cursor: pointer;
+    background-size: cover; background-position: center;
+    border: 2px solid transparent; transition: all var(--t) var(--ease);
+}
+.gp-swatch:hover, .gp-swatch.active { border-color: white; transform: scale(1.1); }
+.trigger-info {
+    background: var(--accent-subtle);
+    border-radius: var(--radius-sm); padding: 16px;
+    font-size: 12.5px; color: var(--text-secondary); line-height: 1.7;
+}
+.trigger-info .trigger-title { font-size: 13px; font-weight: 700; color: var(--accent-bright); margin-bottom: 6px; }

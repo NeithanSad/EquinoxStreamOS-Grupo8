@@ -1,0 +1,126 @@
+﻿{% extends "core/base.html" %}
+
+{% block title %}Usuarios — Equinox{% endblock %}
+{% block nav_usuarios %}active{% endblock %}
+{% block header_title %}Gestión de Usuarios{% endblock %}
+
+{% block header_back %}
+<a href="{% url 'home' %}" class="header-nav-btn" title="Inicio">
+    <svg class="icon-line" width="14" height="14" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>
+</a>
+{% endblock %}
+
+{% block page_css %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'core/css/pages/usuarios.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page-pad" style="animation:fadeUp .4s var(--ease) both">
+
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px;gap:16px;flex-wrap:wrap">
+        <div>
+            <h1 class="page-title">Usuarios</h1>
+            <p class="page-sub">Administra las cuentas registradas en la plataforma</p>
+        </div>
+        <a href="{% url 'crear_usuario' %}" class="btn btn-primary">
+            <svg class="icon-line" width="16" height="16" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            Nuevo Usuario
+        </a>
+    </div>
+
+    <div class="grid-3 stagger" style="margin-bottom:28px">
+        <div class="stat-card purple" style="padding:16px 20px;flex-direction:row;align-items:center;gap:14px">
+            <div class="stat-icon purple" style="font-size:18px"><svg class="icon-line" width="20" height="20" viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M2 19c0-2.5 3-4 6-4s6 1.5 6 4"/><path d="M14 15c2.4 0 5 1.2 6 3.2"/></svg></div>
+            <div><div style="font-size:22px;font-weight:800;letter-spacing:-0.5px">{{ usuarios|length }}</div><div class="stat-label">Total Usuarios</div></div>
+        </div>
+        <div class="stat-card gold" style="padding:16px 20px;flex-direction:row;align-items:center;gap:14px">
+            <div class="stat-icon gold" style="font-size:18px"><svg class="icon-line" width="20" height="20" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></div>
+            <div><div style="font-size:22px;font-weight:800;letter-spacing:-0.5px">—</div><div class="stat-label">Premium</div></div>
+        </div>
+        <div class="stat-card green" style="padding:16px 20px;flex-direction:row;align-items:center;gap:14px">
+            <div class="stat-icon green" style="font-size:18px"><svg class="icon-line" width="20" height="20" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></div>
+            <div><div style="font-size:22px;font-weight:800;letter-spacing:-0.5px">{{ usuarios|length }}</div><div class="stat-label">Activos</div></div>
+        </div>
+    </div>
+
+    <div class="table-wrap fade-in">
+        <div class="toolbar">
+            <div class="toolbar-search">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--text-muted);flex-shrink:0"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="tableSearch" placeholder="Buscar usuario, email…">
+            </div>
+            <span class="count-chip" id="rowCount">{{ usuarios|length }} registros</span>
+            <a href="{% url 'crear_usuario' %}" class="btn btn-ghost btn-sm">
+                <svg class="icon-line" width="14" height="14" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                Agregar
+            </a>
+        </div>
+        <div style="overflow-x:auto">
+            <table class="data-table" id="usersTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Usuario</th>
+                        <th>Email</th>
+                        <th>Suscripción</th>
+                        <th>Registro</th>
+                        <th style="text-align:right">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for u in usuarios %}
+                <tr>
+                    <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-muted)">#{{ u.idUsuario }}</span></td>
+                    <td>
+                        <div style="display:flex;align-items:center;gap:10px">
+                            <div class="user-row-avatar" style="background:linear-gradient(135deg,#7c3aed,#a855f7)">{{ u.nombreUsuario|slice:":1"|upper }}</div>
+                            <div style="font-weight:600;font-size:13.5px">{{ u.nombreUsuario }}</div>
+                        </div>
+                    </td>
+                    <td style="color:var(--text-secondary);font-size:13px">{{ u.emailUsuario }}</td>
+                    <td>
+                        {% if u.tipoSuscripcion %}
+                        <span class="badge badge-premium"><svg class="icon-line" width="12" height="12" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg>Premium</span>
+                        {% else %}
+                        <span class="badge badge-free">Free</span>
+                        {% endif %}
+                    </td>
+                    <td style="color:var(--text-secondary);font-size:12px;font-family:'JetBrains Mono',monospace">{{ u.fechaRegistro|default:"—" }}</td>
+                    <td>
+                        <div style="display:flex;gap:6px;justify-content:flex-end">
+                            <a href="{% url 'editar_usuario' u.idUsuario %}" class="action-btn action-btn-edit" title="Editar">
+                                <svg class="icon-line" width="13" height="13" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/></svg>
+                            </a>
+                            <form method="POST" action="{% url 'eliminar_usuario' u.idUsuario %}" style="display:inline" data-confirm-message="¿Eliminar este usuario?">
+                                {% csrf_token %}
+                                <button type="submit" class="action-btn action-btn-del" title="Eliminar">
+                                    <svg class="icon-line" width="13" height="13" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 10v6"/><path d="M14 10v6"/></svg>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6">
+                        <div style="text-align:center;padding:48px 24px">
+                            <div style="display:flex;justify-content:center;margin-bottom:12px"><svg class="icon-line" width="40" height="40" viewBox="0 0 24 24"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 21c0-3.2 3.6-5 8-5s8 1.8 8 5"/></svg></div>
+                            <div style="font-size:15px;font-weight:600;margin-bottom:6px">No hay usuarios registrados</div>
+                            <div style="font-size:13px;color:var(--text-secondary);margin-bottom:18px">Comienza creando el primer usuario</div>
+                            <a href="{% url 'crear_usuario' %}" class="btn btn-primary btn-sm">Crear primer usuario</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'core/js/pages/usuarios.js' %}" defer></script>
+{% endblock %}
+

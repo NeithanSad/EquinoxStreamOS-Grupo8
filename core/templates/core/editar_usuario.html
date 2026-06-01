@@ -1,0 +1,120 @@
+﻿{% extends "core/base.html" %}
+
+{% block title %}Editar Usuario #{{ id_usuario }} — Equinox{% endblock %}
+{% block nav_usuarios %}active{% endblock %}
+{% block header_title %}Editar Usuario{% endblock %}
+
+{% block header_back %}
+<a href="{% url 'lista_usuarios' %}" class="header-nav-btn" title="Volver a usuarios">
+    <svg class="icon-line" width="14" height="14" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/><path d="M9 12h10"/></svg>
+</a>
+{% endblock %}
+
+{% block page_css %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'core/css/pages/editar_usuario.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page-pad" style="animation:fadeUp .4s var(--ease) both">
+
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:28px">
+        <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#d97706,#f59e0b);display:flex;align-items:center;justify-content:center;color:white;box-shadow:0 4px 20px rgba(245,158,11,.3)"><svg class="icon-line" width="22" height="22" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/></svg></div>
+        <div>
+            <h1 class="page-title">Editar Usuario</h1>
+            <p class="page-sub">Modifica los datos de la cuenta seleccionada</p>
+        </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start">
+
+        <div class="form-card scale-in">
+            <div class="id-display">
+                <svg class="icon-line" width="14" height="14" viewBox="0 0 24 24"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 21c0-3.2 3.6-5 8-5s8 1.8 8 5"/></svg>
+                Editando Usuario ID: {{ id_usuario }}
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label class="form-label" for="nombreUsuario">Nombre de Usuario</label>
+                    <input type="text" id="nombreUsuario" name="nombreUsuario" class="form-input" placeholder="Nombre completo" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="emailUsuario">Correo Electrónico</label>
+                    <input type="email" id="emailUsuario" name="emailUsuario" class="form-input" placeholder="correo@ejemplo.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="fechaRegistro">Fecha de Registro</label>
+                    <input type="date" id="fechaRegistro" name="fechaRegistro" class="form-input" required>
+                    <div class="form-hint">Requerido por el procedimiento almacenado</div>
+                </div>
+
+                <div class="form-group">
+                    <div class="toggle-row">
+                        <div class="toggle-info">
+                            <div class="toggle-title">Suscripción Premium</div>
+                            <div class="toggle-desc">Activa o desactiva el plan premium</div>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" name="tipoSuscripcion" id="tipoSuscripcion">
+                            <span class="toggle-track"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div style="display:flex;gap:12px;margin-top:28px">
+                    <button type="submit" class="btn btn-primary" style="flex:1">
+                        <svg class="icon-line" width="16" height="16" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
+                        Guardar Cambios
+                    </button>
+                    <a href="{% url 'lista_usuarios' %}" class="btn btn-ghost">Cancelar</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Side info -->
+        <div class="stagger">
+            <div class="card" style="margin-bottom:16px;background:linear-gradient(180deg, rgba(245,158,11,.12), rgba(16,16,24,.96))">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+                    <div><svg class="icon-line" width="18" height="18" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
+                    <div style="font-size:13px;font-weight:700;color:var(--warning)">Atención</div>
+                </div>
+                <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.6">
+                    Estás modificando directamente los datos del usuario.
+                    Los cambios se aplicarán inmediatamente en la base de datos.
+                </p>
+            </div>
+
+            <div class="card">
+                <div style="font-size:13px;font-weight:700;margin-bottom:14px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em">Acciones Rápidas</div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                    <a href="{% url 'lista_usuarios' %}" class="btn btn-ghost btn-sm" style="justify-content:flex-start">
+                        <svg class="icon-line" width="14" height="14" viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M2 19c0-2.5 3-4 6-4s6 1.5 6 4"/><path d="M14 15c2.4 0 5 1.2 6 3.2"/></svg>
+                        Ver Todos los Usuarios
+                    </a>
+                    <a href="{% url 'crear_usuario' %}" class="btn btn-ghost btn-sm" style="justify-content:flex-start">
+                        <svg class="icon-line" width="14" height="14" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                        Crear Nuevo Usuario
+                    </a>
+                    <form method="POST" action="{% url 'eliminar_usuario' id_usuario %}" data-confirm-message="¿Eliminar usuario #{{ id_usuario }}? Esta acción es irreversible.">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-sm" style="justify-content:flex-start;width:100%">
+                            <svg class="icon-line" width="14" height="14" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 10v6"/><path d="M14 10v6"/></svg>
+                            Eliminar Este Usuario
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'core/js/pages/editar_usuario.js' %}" defer></script>
+{% endblock %}

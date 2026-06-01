@@ -1,0 +1,22 @@
+/* Crear usuario */
+.form-card {
+    background: linear-gradient(180deg, rgba(22,22,31,.96), rgba(16,16,24,.96));
+    border-radius: var(--radius-lg); padding: 36px;
+    max-width: 560px;
+    box-shadow: 0 20px 48px rgba(0,0,0,.28);
+}
+.form-section-title {
+    font-size: 13px; font-weight: 700; letter-spacing: .08em;
+    color: var(--accent-bright); text-transform: uppercase;
+    margin-bottom: 20px; display: flex; align-items: center; gap: 8px;
+}
+.form-section-title::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+}
+.tip-card {
+    background: var(--accent-subtle);
+    border-radius: var(--radius-sm); padding: 14px 16px;
+    font-size: 12.5px; color: var(--text-secondary); line-height: 1.6;
+    margin-top: 24px;
+}
+.tip-card strong { color: var(--accent-bright); }

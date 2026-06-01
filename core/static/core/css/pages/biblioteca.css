@@ -1,0 +1,30 @@
+/* Biblioteca */
+.filter-tabs {
+    display: flex; gap: 6px; flex-wrap: wrap;
+}
+.filter-tab {
+    padding: 7px 16px; border-radius: 20px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    border: none; background: rgba(255,255,255,.05);
+    color: var(--text-secondary); font-family: inherit;
+    transition: all var(--t) var(--ease);
+}
+.filter-tab:hover { background: rgba(255,255,255,.09); color: var(--text); }
+.filter-tab.active { background: var(--accent); color: white; box-shadow: 0 4px 14px var(--accent-glow); }
+
+.list-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 16px; border-radius: var(--radius-sm);
+    cursor: pointer; transition: background var(--t) var(--ease);
+    text-decoration: none; color: var(--text);
+}
+.list-item:hover { background: var(--surface2); }
+.list-item-art {
+    width: 48px; height: 48px; border-radius: 8px;
+    flex-shrink: 0;
+    background-size: cover;
+    background-position: center;
+}
+.list-item-title { font-size: 14px; font-weight: 600; }
+.list-item-meta  { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+.list-item-duration { margin-left: auto; font-size: 12px; color: var(--text-muted); font-family:'JetBrains Mono',monospace; }

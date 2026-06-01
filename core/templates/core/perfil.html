@@ -1,0 +1,184 @@
+{% extends "core/base.html" %}
+
+{% block title %}Mi Perfil — Equinox{% endblock %}
+{% block nav_perfil %}active{% endblock %}
+{% block header_title %}Mi Perfil{% endblock %}
+
+{% block header_back %}
+<a href="{% url 'home' %}" class="header-nav-btn" title="Inicio">
+    <svg class="icon-line" width="14" height="14" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/><path d="M9 12h10"/></svg>
+</a>
+{% endblock %}
+
+{% block page_css %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'core/css/pages/perfil.css' %}">
+{% endblock %}
+
+{% block content %}
+<div style="animation:fadeUp .4s var(--ease) both">
+
+    <!-- Profile hero banner -->
+    <div class="profile-hero">
+        <div style="position:relative;z-index:1;display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap">
+            <div class="profile-avatar-xl">
+                A
+                <div class="profile-avatar-status"></div>
+            </div>
+            <div style="flex:1;min-width:200px">
+                <div style="font-size:11px;font-weight:700;letter-spacing:.15em;color:var(--accent-bright);text-transform:uppercase;margin-bottom:6px">Premium</div>
+                <h1 style="font-size:32px;font-weight:900;letter-spacing:-0.6px;margin-bottom:4px">Admin</h1>
+                <p style="font-size:14px;color:var(--text-secondary)">admin@equinox.app · Miembro desde Enero 2024</p>
+            </div>
+            <a href="{% url 'configuracion' %}" class="btn btn-ghost">
+                <svg class="icon-line" width="14" height="14" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/></svg>
+                Editar Perfil
+            </a>
+        </div>
+    </div>
+
+    <div class="page-pad">
+
+        <!-- Stats row -->
+        <div class="grid-4 stagger" style="margin-bottom:32px">
+            <div class="stat-pill">
+                <div class="stat-pill-num" style="color:var(--accent)">148</div>
+                <div class="stat-pill-label">Playlists</div>
+            </div>
+            <div class="stat-pill">
+                <div class="stat-pill-num" style="color:var(--success)">642</div>
+                <div class="stat-pill-label">Canciones</div>
+            </div>
+            <div class="stat-pill">
+                <div class="stat-pill-num" style="color:var(--premium)">82h</div>
+                <div class="stat-pill-label">Escuchadas</div>
+            </div>
+            <div class="stat-pill">
+                <div class="stat-pill-num" style="color:var(--accent-bright)">38</div>
+                <div class="stat-pill-label">Seguidores</div>
+            </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 300px;gap:24px">
+
+            <!-- Main content -->
+            <div>
+
+                <!-- Listening history -->
+                <div class="section-header">
+                    <div><div class="section-title">Historial de Escucha</div></div>
+                </div>
+                <div class="card" style="margin-bottom:24px">
+                    <!-- Bar chart visual -->
+                    <div style="display:flex;align-items:flex-end;gap:8px;height:80px;margin-bottom:12px">
+                        {% for h in chart_data %}
+                        <div style="flex:1;background:linear-gradient(to top,var(--accent-dark),var(--accent));border-radius:4px 4px 0 0;height:{{ h }}%;min-height:6px;opacity:.8;transition:opacity var(--t)" title="{{ h }}%"></div>
+                        {% empty %}
+                        <div style="flex:1;background:linear-gradient(to top,var(--accent-dark),var(--accent));border-radius:4px 4px 0 0;height:40%;opacity:.8"></div>
+                        <div style="flex:1;background:linear-gradient(to top,var(--accent-dark),var(--accent));border-radius:4px 4px 0 0;height:65%;opacity:.8"></div>
+                        <div style="flex:1;background:linear-gradient(to top,var(--accent-dark),var(--accent));border-radius:4px 4px 0 0;height:30%;opacity:.8"></div>
+                        <div style="flex:1;background:linear-gradient(to top,var(--accent-dark),var(--accent));border-radius:4px 4px 0 0;height:80%;opacity:.8"></div>
+                        <div style="flex:1;background:linear-gradient(to top,var(--accent-dark),var(--accent));border-radius:4px 4px 0 0;height:55%;opacity:.8"></div>
+                        <div style="flex:1;background:linear-gradient(to top,var(--accent-dark),var(--accent));border-radius:4px 4px 0 0;height:90%;opacity:.8"></div>
+                        <div style="flex:1;background:linear-gradient(to top,var(--accent-dark),var(--accent));border-radius:4px 4px 0 0;height:45%;opacity:.8"></div>
+                        {% endfor %}
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted)">
+                        <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+                    </div>
+                    <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:13px;color:var(--text-secondary)">
+                        <strong style="color:var(--text)">3.4 horas</strong> de música esta semana · 
+                        <strong style="color:var(--success)">↑ 22%</strong> más que la semana anterior
+                    </div>
+                </div>
+
+                <!-- Top artists -->
+                <div class="section-header">
+                    <div><div class="section-title">Artistas Favoritos</div></div>
+                </div>
+                <div class="grid-3 stagger" style="margin-bottom:24px">
+                    <div class="music-card">
+                        <div class="music-card-art" style="background-image:url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=500&q=80');border-radius:50%">
+                            <div class="music-card-play"><svg class="icon-line" width="16" height="16" viewBox="0 0 24 24" style="color:white"><polygon points="8 5 19 12 8 19"/></svg></div>
+                        </div>
+                        <div class="music-card-title">The Purple Wave</div>
+                        <div class="music-card-meta">Synthwave · 142 plays</div>
+                    </div>
+                    <div class="music-card">
+                        <div class="music-card-art" style="background-image:url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=500&q=80');border-radius:50%">
+                            <div class="music-card-play"><svg class="icon-line" width="16" height="16" viewBox="0 0 24 24" style="color:white"><polygon points="8 5 19 12 8 19"/></svg></div>
+                        </div>
+                        <div class="music-card-title">Miami Sound</div>
+                        <div class="music-card-meta">Electronic · 98 plays</div>
+                    </div>
+                    <div class="music-card">
+                        <div class="music-card-art" style="background-image:url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=500&q=80');border-radius:50%">
+                            <div class="music-card-play"><svg class="icon-line" width="16" height="16" viewBox="0 0 24 24" style="color:white"><polygon points="8 5 19 12 8 19"/></svg></div>
+                        </div>
+                        <div class="music-card-title">Velvet Touch</div>
+                        <div class="music-card-meta">Indie Pop · 76 plays</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Plan & Achievements -->
+            <div class="stagger">
+
+                <!-- Premium plan card -->
+                <div style="background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(251,191,36,.08));border-radius:var(--radius);padding:24px;margin-bottom:16px;box-shadow:0 18px 44px rgba(0,0,0,.24)">
+                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+                        <span><svg class="icon-line" width="24" height="24" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></span>
+                        <div>
+                            <div style="font-size:15px;font-weight:700;color:var(--premium)">Plan Premium</div>
+                            <div style="font-size:11px;color:var(--text-muted)">Renovación: Ene 2025</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px">
+                        <div style="font-size:12px;color:var(--text-secondary);display:flex;align-items:center;gap:6px"><span style="color:var(--success)"><svg class="icon-line" width="14" height="14" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span> Reproducción ilimitada</div>
+                        <div style="font-size:12px;color:var(--text-secondary);display:flex;align-items:center;gap:6px"><span style="color:var(--success)"><svg class="icon-line" width="14" height="14" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span> Sin anuncios</div>
+                        <div style="font-size:12px;color:var(--text-secondary);display:flex;align-items:center;gap:6px"><span style="color:var(--success)"><svg class="icon-line" width="14" height="14" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span> Descargas offline</div>
+                        <div style="font-size:12px;color:var(--text-secondary);display:flex;align-items:center;gap:6px"><span style="color:var(--success)"><svg class="icon-line" width="14" height="14" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span> Playlists ilimitadas</div>
+                    </div>
+                    <a href="{% url 'configuracion' %}" class="btn btn-ghost btn-sm" style="width:100%;justify-content:center">Gestionar Plan</a>
+                </div>
+
+                <!-- Achievements -->
+                <div class="card">
+                    <div style="font-size:13px;font-weight:700;margin-bottom:14px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em">Logros</div>
+                    <div style="display:flex;flex-direction:column;gap:8px">
+                        <div class="achievement">
+                            <div class="ach-icon" style="background:var(--premium-dim)"><svg class="icon-line" width="18" height="18" viewBox="0 0 24 24"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 6h3a2 2 0 0 1-2 2h-1"/><path d="M7 6H4a2 2 0 0 0 2 2h1"/></svg></div>
+                            <div>
+                                <div class="ach-title">Top Oyente</div>
+                                <div class="ach-desc">+100h de escucha</div>
+                            </div>
+                        </div>
+                        <div class="achievement">
+                            <div class="ach-icon" style="background:var(--accent-dim)"><svg class="icon-line" width="18" height="18" viewBox="0 0 24 24"><path d="M9 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M12 15V6l8-2v9"/><path d="M20 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg></div>
+                            <div>
+                                <div class="ach-title">Curador Experto</div>
+                                <div class="ach-desc">100+ playlists creadas</div>
+                            </div>
+                        </div>
+                        <div class="achievement">
+                            <div class="ach-icon" style="background:var(--success-dim)"><svg class="icon-line" width="18" height="18" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></div>
+                            <div>
+                                <div class="ach-title">Miembro Fiel</div>
+                                <div class="ach-desc">+1 año en Equinox</div>
+                            </div>
+                        </div>
+                        <div class="achievement" style="opacity:.4">
+                            <div class="ach-icon" style="background:var(--surface3)"><svg class="icon-line" width="18" height="18" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 1 1 8 0v3"/></svg></div>
+                            <div>
+                                <div class="ach-title">Explorador Global</div>
+                                <div class="ach-desc">Descubre 20 géneros</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

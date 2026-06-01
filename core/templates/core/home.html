@@ -1,0 +1,310 @@
+{% extends "core/base.html" %}
+
+{% block title %}Inicio — Equinox{% endblock %}
+{% block nav_home %}active{% endblock %}
+{% block header_title %}Inicio{% endblock %}
+
+{% block page_css %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'core/css/pages/home.css' %}">
+{% endblock %}
+
+{% block content %}
+<div style="animation: fadeUp .5s var(--ease) both;">
+
+    <!-- ── Hero ─────────────────────────────────────────────────── -->
+    <section class="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <div class="hero-eyebrow">Bienvenido de vuelta</div>
+            <h1 class="hero-title">
+                Tu música,<br>
+                <span class="gradient-text">sin límites.</span>
+            </h1>
+            <p class="hero-desc">
+                Gestiona usuarios, playlists y contenido desde un solo lugar.
+                Una experiencia de audio premium diseñada para ti.
+            </p>
+            <div class="hero-actions">
+                <a href="{% url 'biblioteca' %}" class="btn btn-primary btn-lg">
+                    <svg class="icon-line" width="18" height="18" viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19"/></svg>
+                    Explorar Biblioteca
+                </a>
+                <a href="{% url 'nueva_playlist' %}" class="btn btn-ghost btn-lg">
+                    <svg class="icon-line" width="18" height="18" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                    Nueva Playlist
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="page-pad">
+
+        <!-- ── Stats ───────────────────────────────────────────── -->
+        <div class="grid-4 stagger" style="margin-bottom:36px">
+            <div class="stat-card purple">
+                <div class="stat-icon purple">
+                    <svg class="icon-line" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M2 19c0-2.5 3-4 6-4s6 1.5 6 4"/><path d="M14 15c2.4 0 5 1.2 6 3.2"/></svg>
+                </div>
+                <div>
+                    <div class="stat-number">248</div>
+                    <div class="stat-label">Usuarios Totales</div>
+                    <div class="stat-trend">↑ +12 este mes</div>
+                </div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-icon green">
+                    <svg class="icon-line" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M12 15V6l8-2v9"/><path d="M20 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>
+                </div>
+                <div>
+                    <div class="stat-number">1,340</div>
+                    <div class="stat-label">Playlists Creadas</div>
+                    <div class="stat-trend">↑ +84 esta semana</div>
+                </div>
+            </div>
+            <div class="stat-card gold">
+                <div class="stat-icon gold">
+                    <svg class="icon-line" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg>
+                </div>
+                <div>
+                    <div class="stat-number">96</div>
+                    <div class="stat-label">Usuarios Premium</div>
+                    <div class="stat-trend">↑ 38.7% del total</div>
+                </div>
+            </div>
+            <div class="stat-card pink">
+                <div class="stat-icon pink">
+                    <svg class="icon-line" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><path d="M6 13v5"/><path d="M18 13v5"/><rect x="3" y="13" width="3" height="6" rx="1"/><rect x="18" y="13" width="3" height="6" rx="1"/></svg>
+                </div>
+                <div>
+                    <div class="stat-number">52K</div>
+                    <div class="stat-label">Reproducciones Hoy</div>
+                    <div class="stat-trend">↑ +8% vs ayer</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Now Playing ────────────────────────────────────── -->
+        <div class="section-header">
+            <div>
+                <div class="section-title">Reproduciendo Ahora</div>
+                <div class="section-sub">Lo más escuchado en Equinox</div>
+            </div>
+        </div>
+        <div class="now-playing fade-in" style="margin-bottom:36px">
+            <div class="now-playing-art" style="background-image:url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=240&q=80')"></div>
+            <div class="now-playing-info">
+                <div class="now-playing-title">Neon Gravity</div>
+                <div class="now-playing-artist">The Purple Wave · Synthwave</div>
+            </div>
+            <div class="now-playing-bar">
+                <div class="now-playing-progress" style="width:38%"></div>
+            </div>
+            <div class="now-playing-controls">
+                <button class="ctrl-btn" title="Anterior">
+                    <svg class="icon-line" width="16" height="16" viewBox="0 0 24 24"><path d="M6 6v12"/><polygon points="10 7 18 12 10 17"/></svg>
+                </button>
+                <button class="ctrl-btn play" title="Pausar">
+                    <svg class="icon-line" width="16" height="16" viewBox="0 0 24 24"><path d="M8 6v12"/><path d="M16 6v12"/></svg>
+                </button>
+                <button class="ctrl-btn" title="Siguiente">
+                    <svg class="icon-line" width="16" height="16" viewBox="0 0 24 24"><path d="M18 6v12"/><polygon points="6 7 14 12 6 17"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- ── Featured content ──────────────────────────────── -->
+        <div class="section-header">
+            <div>
+                <div class="section-title">Destacado</div>
+                <div class="section-sub">Selecciones curadas para ti</div>
+            </div>
+            <a href="{% url 'biblioteca' %}" class="see-all">Ver todo →</a>
+        </div>
+        <div class="grid-3 stagger" style="margin-bottom:36px">
+            <a href="{% url 'biblioteca' %}" class="featured-card">
+                <div class="featured-card-art" style="background-image:url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80')"></div>
+                <div class="featured-card-overlay">
+                    <div class="featured-card-badge">PLAYLIST</div>
+                    <div class="featured-card-title">Purple Nights</div>
+                    <div class="featured-card-meta">58 canciones · 3h 42min</div>
+                </div>
+            </a>
+            <a href="{% url 'biblioteca' %}" class="featured-card">
+                <div class="featured-card-art" style="background-image:url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=80')"></div>
+                <div class="featured-card-overlay">
+                    <div class="featured-card-badge">ÁLBUM</div>
+                    <div class="featured-card-title">Electric Ocean</div>
+                    <div class="featured-card-meta">12 canciones · 48min</div>
+                </div>
+            </a>
+            <a href="{% url 'biblioteca' %}" class="featured-card">
+                <div class="featured-card-art" style="background-image:url('https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=900&q=80')"></div>
+                <div class="featured-card-overlay">
+                    <div class="featured-card-badge">MIX</div>
+                    <div class="featured-card-title">Rose Gold</div>
+                    <div class="featured-card-meta">30 canciones · 2h 05min</div>
+                </div>
+            </a>
+        </div>
+
+        <!-- ── Two-column layout ──────────────────────────────── -->
+        <div style="display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start">
+
+            <!-- Left: recommended playlists -->
+            <div>
+                <div class="section-header">
+                    <div>
+                        <div class="section-title">Recomendado para Ti</div>
+                        <div class="section-sub">Basado en tus gustos musicales</div>
+                    </div>
+                    <a href="{% url 'biblioteca' %}" class="see-all">Ver todo →</a>
+                </div>
+                <div class="grid-auto stagger">
+                    {% for item in playlist_items %}
+                    <a href="{% url 'biblioteca' %}" class="music-card">
+                        <div class="music-card-art" style="background:{{ item.gradient }}">
+                            {{ item.emoji }}
+                            <div class="music-card-play">
+                                <svg class="icon-line" width="16" height="16" viewBox="0 0 24 24" style="color:white"><polygon points="8 5 19 12 8 19"/></svg>
+                            </div>
+                        </div>
+                        <div class="music-card-title">{{ item.name }}</div>
+                        <div class="music-card-meta">{{ item.meta }}</div>
+                    </a>
+                    {% empty %}
+                    <a href="{% url 'biblioteca' %}" class="music-card">
+                        <div class="music-card-art" style="background-image:url('https://images.unsplash.com/photo-1494232410401-ad00d5433cfa?auto=format&fit=crop&w=600&q=80')">
+                            <div class="music-card-play"><svg class="icon-line" width="16" height="16" viewBox="0 0 24 24" style="color:white"><polygon points="8 5 19 12 8 19"/></svg></div>
+                        </div>
+                        <div class="music-card-title">Cosmic Beats</div>
+                        <div class="music-card-meta">Electrónica · 22 tracks</div>
+                    </a>
+                    <a href="{% url 'biblioteca' %}" class="music-card">
+                        <div class="music-card-art" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80')">
+                            <div class="music-card-play"><svg class="icon-line" width="16" height="16" viewBox="0 0 24 24" style="color:white"><polygon points="8 5 19 12 8 19"/></svg></div>
+                        </div>
+                        <div class="music-card-title">Deep Blue</div>
+                        <div class="music-card-meta">Ambient · 15 tracks</div>
+                    </a>
+                    <a href="{% url 'biblioteca' %}" class="music-card">
+                        <div class="music-card-art" style="background-image:url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=600&q=80')">
+                            <div class="music-card-play"><svg class="icon-line" width="16" height="16" viewBox="0 0 24 24" style="color:white"><polygon points="8 5 19 12 8 19"/></svg></div>
+                        </div>
+                        <div class="music-card-title">Burn Mode</div>
+                        <div class="music-card-meta">Hip-Hop · 28 tracks</div>
+                    </a>
+                    <a href="{% url 'biblioteca' %}" class="music-card">
+                        <div class="music-card-art" style="background-image:url('https://images.unsplash.com/photo-1516280030429-27679b3dc9cf?auto=format&fit=crop&w=600&q=80')">
+                            <div class="music-card-play"><svg class="icon-line" width="16" height="16" viewBox="0 0 24 24" style="color:white"><polygon points="8 5 19 12 8 19"/></svg></div>
+                        </div>
+                        <div class="music-card-title">Forest Calm</div>
+                        <div class="music-card-meta">Lo-fi · 40 tracks</div>
+                    </a>
+                    <a href="{% url 'nueva_playlist' %}" class="music-card" style="background:rgba(255,255,255,.03);justify-content:center;align-items:center;min-height:160px;box-shadow:none">
+                        <div style="text-align:center">
+                            <div style="font-size:28px;margin-bottom:8px">＋</div>
+                            <div style="font-size:13px;font-weight:600;color:var(--text-secondary)">Nueva Playlist</div>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Right: Quick actions -->
+            <div>
+                <div class="section-header">
+                    <div><div class="section-title">Acciones Rápidas</div></div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px" class="stagger">
+                    <a href="{% url 'lista_usuarios' %}" class="quick-action">
+                        <div class="qa-icon" style="background:var(--accent-dim)">
+                            <svg class="icon-line" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M2 19c0-2.5 3-4 6-4s6 1.5 6 4"/><path d="M14 15c2.4 0 5 1.2 6 3.2"/></svg>
+                        </div>
+                        <div>
+                            <div class="qa-title">Ver Usuarios</div>
+                            <div class="qa-meta">Gestionar cuentas</div>
+                        </div>
+                        <span class="qa-arrow">→</span>
+                    </a>
+                    <a href="{% url 'crear_usuario' %}" class="quick-action">
+                        <div class="qa-icon" style="background:var(--success-dim)">
+                            <svg class="icon-line" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                        </div>
+                        <div>
+                            <div class="qa-title">Crear Usuario</div>
+                            <div class="qa-meta">Registrar nuevo miembro</div>
+                        </div>
+                        <span class="qa-arrow">→</span>
+                    </a>
+                    <a href="{% url 'nueva_playlist' %}" class="quick-action">
+                        <div class="qa-icon" style="background:rgba(236,72,153,.12)">
+                            <svg class="icon-line" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M12 15V6l8-2v9"/><path d="M20 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>
+                        </div>
+                        <div>
+                            <div class="qa-title">Nueva Playlist</div>
+                            <div class="qa-meta">Crear colección musical</div>
+                        </div>
+                        <span class="qa-arrow">→</span>
+                    </a>
+                    <a href="{% url 'biblioteca' %}" class="quick-action">
+                        <div class="qa-icon" style="background:rgba(14,165,233,.12)">
+                            <svg class="icon-line" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6"/><path d="M6 4a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h14"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
+                        </div>
+                        <div>
+                            <div class="qa-title">Mi Biblioteca</div>
+                            <div class="qa-meta">Toda tu música</div>
+                        </div>
+                        <span class="qa-arrow">→</span>
+                    </a>
+                    <a href="{% url 'perfil' %}" class="quick-action">
+                        <div class="qa-icon" style="background:var(--premium-dim)">
+                            <svg class="icon-line" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg>
+                        </div>
+                        <div>
+                            <div class="qa-title">Mi Perfil</div>
+                            <div class="qa-meta">Cuenta Premium activa</div>
+                        </div>
+                        <span class="qa-arrow">→</span>
+                    </a>
+                </div>
+
+                <!-- Mini activity feed -->
+                <div style="margin-top:24px">
+                    <div class="section-title" style="font-size:16px;margin-bottom:14px">Actividad Reciente</div>
+                    <div style="display:flex;flex-direction:column;gap:1px">
+                        {% for act in recent_activity %}
+                        <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);transition:background var(--t)">
+                            <div style="width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0"></div>
+                            <div>
+                                <div style="font-size:12.5px;font-weight:500">{{ act.text }}</div>
+                                <div style="font-size:11px;color:var(--text-muted)">{{ act.time }}</div>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm)">
+                            <div style="width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0"></div>
+                            <div><div style="font-size:12.5px;font-weight:500">Nuevo usuario registrado</div><div style="font-size:11px;color:var(--text-muted)">Hace 5 min</div></div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm)">
+                            <div style="width:6px;height:6px;border-radius:50%;background:var(--success);flex-shrink:0"></div>
+                            <div><div style="font-size:12.5px;font-weight:500">Playlist "Vibes 2024" creada</div><div style="font-size:11px;color:var(--text-muted)">Hace 18 min</div></div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm)">
+                            <div style="width:6px;height:6px;border-radius:50%;background:var(--premium);flex-shrink:0"></div>
+                            <div><div style="font-size:12.5px;font-weight:500">Upgrade a Premium: usuario #42</div><div style="font-size:11px;color:var(--text-muted)">Hace 1 hora</div></div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm)">
+                            <div style="width:6px;height:6px;border-radius:50%;background:var(--text-muted);flex-shrink:0"></div>
+                            <div><div style="font-size:12.5px;font-weight:500">Perfil editado correctamente</div><div style="font-size:11px;color:var(--text-muted)">Hace 2 horas</div></div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div><!-- /page-pad -->
+</div>
+{% endblock %}

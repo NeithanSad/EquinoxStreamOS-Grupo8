@@ -1,0 +1,13 @@
+/* Editar usuario */
+.form-card {
+    background: linear-gradient(180deg, rgba(22,22,31,.96), rgba(16,16,24,.96));
+    border-radius: var(--radius-lg); padding: 36px; max-width: 560px;
+    box-shadow: 0 20px 48px rgba(0,0,0,.28);
+}
+.id-display {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--warning-dim);
+    color: var(--warning); padding: 6px 14px; border-radius: 8px;
+    font-size: 13px; font-weight: 700; font-family: 'JetBrains Mono',monospace;
+    margin-bottom: 24px;
+}

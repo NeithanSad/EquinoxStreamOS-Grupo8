@@ -1,0 +1,144 @@
+﻿{% extends "core/base.html" %}
+
+{% block title %}Nueva Playlist — Equinox{% endblock %}
+{% block nav_playlist %}active{% endblock %}
+{% block header_title %}Nueva Playlist{% endblock %}
+
+{% block header_back %}
+<a href="{% url 'home' %}" class="header-nav-btn" title="Inicio">
+    <svg class="icon-line" width="14" height="14" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/><path d="M9 12h10"/></svg>
+</a>
+{% endblock %}
+
+{% block page_css %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'core/css/pages/nueva_playlist.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page-pad" style="animation:fadeUp .4s var(--ease) both">
+
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:28px">
+        <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#ec4899);display:flex;align-items:center;justify-content:center;color:white;box-shadow:0 4px 20px rgba(168,85,247,.4)"><svg class="icon-line" width="22" height="22" viewBox="0 0 24 24"><path d="M9 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M12 15V6l8-2v9"/><path d="M20 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg></div>
+        <div>
+            <h1 class="page-title">Nueva Playlist</h1>
+            <p class="page-sub">Crea una nueva colección musical personalizada</p>
+        </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start">
+
+        <!-- Form -->
+        <div class="form-card scale-in">
+            <form method="POST" id="playlistForm">
+                {% csrf_token %}
+
+                <!-- Cover preview -->
+                <div class="playlist-preview" id="coverPreview">
+                    <div class="playlist-preview-icon">
+                        <svg class="icon-line" width="22" height="22" viewBox="0 0 24 24" style="color:white"><polygon points="8 5 19 12 8 19"/></svg>
+                    </div>
+                    <div class="playlist-preview-text">Tu nueva playlist</div>
+                </div>
+
+                <!-- Cover picker -->
+                <div style="margin-bottom:20px">
+                    <label class="form-label">Imagen de Portada</label>
+                    <div class="gradient-picker">
+                        <div class="gp-swatch active" style="background-image:url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=160&q=80')" data-cover="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=900&q=80"></div>
+                        <div class="gp-swatch" style="background-image:url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=160&q=80')" data-cover="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=80"></div>
+                        <div class="gp-swatch" style="background-image:url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=160&q=80')" data-cover="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=80"></div>
+                        <div class="gp-swatch" style="background-image:url('https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=160&q=80')" data-cover="https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=900&q=80"></div>
+                        <div class="gp-swatch" style="background-image:url('https://images.unsplash.com/photo-1516280030429-27679b3dc9cf?auto=format&fit=crop&w=160&q=80')" data-cover="https://images.unsplash.com/photo-1516280030429-27679b3dc9cf?auto=format&fit=crop&w=900&q=80"></div>
+                        <div class="gp-swatch" style="background-image:url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=160&q=80')" data-cover="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80"></div>
+                        <div class="gp-swatch" style="background-image:url('https://images.unsplash.com/photo-1487180144351-b8472da7d491?auto=format&fit=crop&w=160&q=80')" data-cover="https://images.unsplash.com/photo-1487180144351-b8472da7d491?auto=format&fit=crop&w=900&q=80"></div>
+                        <div class="gp-swatch" style="background-image:url('https://images.unsplash.com/photo-1494232410401-ad00d5433cfa?auto=format&fit=crop&w=160&q=80')" data-cover="https://images.unsplash.com/photo-1494232410401-ad00d5433cfa?auto=format&fit=crop&w=900&q=80"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="idPlaylist">ID de Playlist</label>
+                    <input type="number" id="idPlaylist" name="idPlaylist" class="form-input" placeholder="Ej: 501" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="idUsuario">ID de Usuario</label>
+                    <input type="number" id="idUsuario" name="idUsuario" class="form-input" placeholder="ID del usuario propietario" required>
+                    <div class="form-hint">Debe ser un usuario registrado en el sistema</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="nombrePlaylist">Nombre de la Playlist</label>
+                          <input type="text" id="nombrePlaylist" name="nombrePlaylist" class="form-input" placeholder="Ej: Mis Favoritas 2024" required>
+                </div>
+
+                <div style="display:flex;gap:12px;margin-top:28px">
+                    <button type="submit" class="btn btn-primary" style="flex:1">
+                        <svg class="icon-line" width="16" height="16" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                        Crear Playlist
+                    </button>
+                    <a href="{% url 'home' %}" class="btn btn-ghost">Cancelar</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Right panel -->
+        <div class="stagger">
+
+            <!-- Trigger explanation -->
+            <div class="card" style="margin-bottom:16px;border-color:rgba(168,85,247,.2)">
+                <div class="trigger-info">
+                    <div class="trigger-title"><svg class="icon-line" width="14" height="14" viewBox="0 0 24 24" style="vertical-align:-2px;margin-right:6px"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>Trigger SQL Activo</div>
+                    El sistema valida automáticamente si el usuario tiene
+                    <strong style="color:var(--premium)">suscripción Premium</strong> antes de crear la playlist.
+                    Si el usuario es <strong>Free</strong>, el trigger bloqueará la operación con un mensaje de error.
+                </div>
+            </div>
+
+            <!-- Rules -->
+            <div class="card" style="margin-bottom:16px">
+                <div style="font-size:13px;font-weight:700;margin-bottom:14px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em">Reglas del Sistema</div>
+                <div style="display:flex;flex-direction:column;gap:10px">
+                    <div style="display:flex;gap:10px;align-items:flex-start">
+                        <span style="color:var(--success);flex-shrink:0"><svg class="icon-line" width="16" height="16" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>
+                        <div style="font-size:12.5px;color:var(--text-secondary)">Usuario <strong style="color:var(--text)">Premium</strong>: puede crear playlists ilimitadas</div>
+                    </div>
+                    <div style="display:flex;gap:10px;align-items:flex-start">
+                        <span style="color:var(--danger);flex-shrink:0"><svg class="icon-line" width="16" height="16" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+                        <div style="font-size:12.5px;color:var(--text-secondary)">Usuario <strong style="color:var(--text)">Free</strong>: bloqueado por el trigger SQL</div>
+                    </div>
+                    <div style="display:flex;gap:10px;align-items:flex-start">
+                        <span style="color:var(--accent-bright);flex-shrink:0"><svg class="icon-line" width="16" height="16" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></span>
+                        <div style="font-size:12.5px;color:var(--text-secondary)">El trigger se ejecuta automáticamente en cada INSERT</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Last playlists placeholder -->
+            <div class="card">
+                <div style="font-size:13px;font-weight:700;margin-bottom:14px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em">Últimas Creadas</div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                    <div style="display:flex;align-items:center;gap:10px">
+                        <div style="width:32px;height:32px;border-radius:6px;background-image:url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=160&q=80');background-size:cover;background-position:center"></div>
+                        <div><div style="font-size:12.5px;font-weight:500">Top Hits 2024</div><div style="font-size:11px;color:var(--text-muted)">32 canciones</div></div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px">
+                        <div style="width:32px;height:32px;border-radius:6px;background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=160&q=80');background-size:cover;background-position:center"></div>
+                        <div><div style="font-size:12.5px;font-weight:500">Deep Blue Sessions</div><div style="font-size:11px;color:var(--text-muted)">15 canciones</div></div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px">
+                        <div style="width:32px;height:32px;border-radius:6px;background-image:url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=160&q=80');background-size:cover;background-position:center"></div>
+                        <div><div style="font-size:12.5px;font-weight:500">Burn Mode</div><div style="font-size:11px;color:var(--text-muted)">28 canciones</div></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'core/js/pages/nueva_playlist.js' %}" defer></script>
+{% endblock %}
